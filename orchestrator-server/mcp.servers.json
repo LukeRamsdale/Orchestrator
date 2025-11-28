@@ -1,0 +1,108 @@
+{
+  "mockMode": true,
+  "servers": {
+    "IntuneUtils": {
+      "url": "https://intuneutilsmcpserver.azurewebsites.net",
+      "type": "http"
+    },
+    "intune": {
+      "url": "https://intuneutilsmcpserver.azurewebsites.net",
+      "type": "http"
+    },
+    "KustoGlobal": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-apps/kusto-mcp-server"
+      ],
+      "env": {
+        "KUSTO_SERVICE_URI": "https://qrybkradxus01pe.westus2.kusto.windows.net",
+        "KUSTO_DATABASE": "qrybkradxglobaldb",
+        "KUSTO_AUTH_METHOD": "interactive"
+      }
+    },
+    "KustoEurope": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-apps/kusto-mcp-server"
+      ],
+      "env": {
+        "KUSTO_SERVICE_URI": "https://qrybkradxeu01pe.northeurope.kusto.windows.net",
+        "KUSTO_DATABASE": "qrybkradxglobaldb",
+        "KUSTO_AUTH_METHOD": "interactive"
+      }
+    },
+    "KustoInternal": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-apps/kusto-mcp-server"
+      ],
+      "env": {
+        "KUSTO_SERVICE_URI": "https://intune.kusto.windows.net",
+        "KUSTO_DATABASE": "Intune",
+        "KUSTO_AUTH_METHOD": "interactive"
+      }
+    },
+    "MSGraph": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-apps/kusto-mcp-server"
+      ],
+      "env": {
+        "KUSTO_SERVICE_URI": "https://msgraphkus.kusto.windows.net",
+        "KUSTO_DATABASE": "msgraphdb",
+        "KUSTO_AUTH_METHOD": "interactive"
+      }
+    },
+    "MSGraph_GlobalAggregator": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-apps/kusto-mcp-server"
+      ],
+      "env": {
+        "KUSTO_SERVICE_URI": "https://msgraphkus.kusto.windows.net",
+        "KUSTO_DATABASE": "msgraphdb",
+        "KUSTO_AUTH_METHOD": "interactive"
+      }
+    },
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp",
+        "msazure"
+      ]
+    },
+    "docs": {
+      "url": "https://learn.microsoft.com/api/mcp",
+      "type": "http"
+    },
+    "kusto-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "kusto-mcp"
+      ],
+      "env": {
+        "KUSTO_SERVICE_URI": "https://intune.kusto.windows.net",
+        "KUSTO_DATABASE": "Intune"
+      },
+      "type": "stdio"
+    },
+    "icm-mcp": {
+      "url": "https://icm-mcp-prod.azure-api.net/v1/",
+      "type": "http"
+    }
+  },
+  "inputs": []
+}
